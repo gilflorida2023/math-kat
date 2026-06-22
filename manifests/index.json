@@ -1,0 +1,112 @@
+[
+  {
+    "oeis_id": "A000010",
+    "sequence_name": "Euler's totient \u03c6(n)",
+    "tier": "ci_smoke",
+    "bound": {
+      "type": "count",
+      "value": 1000
+    },
+    "sha256": "bf2c6df487511c5d7bbe1b51248e2c1cce85ee8c70bc9e9a7f4c579ca4c05273",
+    "total_terms": 1000
+  },
+  {
+    "oeis_id": "A000010",
+    "sequence_name": "Euler's totient \u03c6(n)",
+    "tier": "dev",
+    "bound": {
+      "type": "count",
+      "value": 100000
+    },
+    "sha256": "79f46a1906fff2522337686b951aeea9a3620a326b1de9e4e2d07a8e80fda94b",
+    "total_terms": 100000
+  },
+  {
+    "oeis_id": "A000040",
+    "sequence_name": "Prime numbers",
+    "tier": "ci_smoke",
+    "bound": {
+      "type": "count",
+      "value": 1000
+    },
+    "sha256": "18ac898998c81cb9eb52d37be6cd452a3b19babedbdd5cc6e8ffff20e7c2b048",
+    "total_terms": 1000
+  },
+  {
+    "oeis_id": "A000040",
+    "sequence_name": "Prime numbers",
+    "tier": "dev",
+    "bound": {
+      "type": "count",
+      "value": 100000
+    },
+    "sha256": "19778d8659445c92f6f2b1f5deed0932fbd2ab31fe07cc714ef64847eb1a8236",
+    "total_terms": 100000
+  },
+  {
+    "oeis_id": "A000045",
+    "sequence_name": "Fibonacci numbers",
+    "tier": "ci_smoke",
+    "bound": {
+      "type": "count",
+      "value": 1000
+    },
+    "sha256": "0a0ef22bddbf0b32f40597b9ebd81d41a7e043df7497fa8b1fed7b5b77bcee6f",
+    "total_terms": 1000
+  },
+  {
+    "oeis_id": "A000045",
+    "sequence_name": "Fibonacci numbers",
+    "tier": "dev",
+    "bound": {
+      "type": "count",
+      "value": 10000
+    },
+    "sha256": "676cd2babe4a7096203cc94d8db9bfa3da63d353f513d9a30b0417d5d25f295c",
+    "total_terms": 10000
+  },
+  {
+    "oeis_id": "A000108",
+    "sequence_name": "Catalan numbers",
+    "tier": "ci_smoke",
+    "bound": {
+      "type": "count",
+      "value": 1000
+    },
+    "sha256": "88ba40035c228fabb155c59111703c1b8b942bb0c04e21169f3b120c34825440",
+    "total_terms": 1000
+  },
+  {
+    "oeis_id": "A000108",
+    "sequence_name": "Catalan numbers",
+    "tier": "dev",
+    "bound": {
+      "type": "count",
+      "value": 10000
+    },
+    "sha256": "5bd657c983f9900a21abed11fb78da24a1477f6c66e35094a1e94b4dcc652102",
+    "total_terms": 10000
+  },
+  {
+    "oeis_id": "A000142",
+    "sequence_name": "Factorial numbers",
+    "tier": "ci_smoke",
+    "bound": {
+      "type": "count",
+      "value": 1000
+    },
+    "sha256": "0bcf16ad06a60edb46c51f2255c23675aca99338d24df13067c40413d5c16c14",
+    "total_terms": 1000
+  },
+  {
+    "oeis_id": "A000142",
+    "sequence_name": "Factorial numbers",
+    "tier": "dev",
+    "bound": {
+      "type": "count",
+      "value": 5000
+    },
+    "sha256": "43b3a84af24b47989625b670bb2b0e550721f78237a1ee93f3d256bf9f2766fb",
+    "total_terms": 5000
+  }
+]

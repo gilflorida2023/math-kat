@@ -1,0 +1,32 @@
+{
+  "manifest_version": "1.0",
+  "oeis_id": "A000045",
+  "sequence_name": "Fibonacci numbers",
+  "formatting_spec": "ascii_integer_lf",
+  "offset": 0,
+  "verification_tiers": [
+    {
+      "tier": "ci_smoke",
+      "bound": {
+        "type": "count",
+        "value": 1000
+      },
+      "sha256": "0a0ef22bddbf0b32f40597b9ebd81d41a7e043df7497fa8b1fed7b5b77bcee6f",
+      "total_terms": 1000
+    },
+    {
+      "tier": "dev",
+      "bound": {
+        "type": "count",
+        "value": 10000
+      },
+      "sha256": "676cd2babe4a7096203cc94d8db9bfa3da63d353f513d9a30b0417d5d25f295c",
+      "total_terms": 10000
+    }
+  ],
+  "generation": {
+    "tool": "math-kat",
+    "version": "1.0.0",
+    "generated_at_utc": "2026-06-22T04:41:13.129011+00:00"
+  }
+}

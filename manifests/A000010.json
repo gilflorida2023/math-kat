@@ -1,0 +1,32 @@
+{
+  "manifest_version": "1.0",
+  "oeis_id": "A000010",
+  "sequence_name": "Euler's totient \u03c6(n)",
+  "formatting_spec": "ascii_integer_lf",
+  "offset": 1,
+  "verification_tiers": [
+    {
+      "tier": "ci_smoke",
+      "bound": {
+        "type": "count",
+        "value": 1000
+      },
+      "sha256": "bf2c6df487511c5d7bbe1b51248e2c1cce85ee8c70bc9e9a7f4c579ca4c05273",
+      "total_terms": 1000
+    },
+    {
+      "tier": "dev",
+      "bound": {
+        "type": "count",
+        "value": 100000
+      },
+      "sha256": "79f46a1906fff2522337686b951aeea9a3620a326b1de9e4e2d07a8e80fda94b",
+      "total_terms": 100000
+    }
+  ],
+  "generation": {
+    "tool": "math-kat",
+    "version": "1.0.0",
+    "generated_at_utc": "2026-06-22T04:33:32.388349+00:00"
+  }
+}

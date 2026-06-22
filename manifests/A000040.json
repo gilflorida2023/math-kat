@@ -1,0 +1,32 @@
+{
+  "manifest_version": "1.0",
+  "oeis_id": "A000040",
+  "sequence_name": "Prime numbers",
+  "formatting_spec": "ascii_integer_lf",
+  "offset": 1,
+  "verification_tiers": [
+    {
+      "tier": "ci_smoke",
+      "bound": {
+        "type": "count",
+        "value": 1000
+      },
+      "sha256": "18ac898998c81cb9eb52d37be6cd452a3b19babedbdd5cc6e8ffff20e7c2b048",
+      "total_terms": 1000
+    },
+    {
+      "tier": "dev",
+      "bound": {
+        "type": "count",
+        "value": 100000
+      },
+      "sha256": "19778d8659445c92f6f2b1f5deed0932fbd2ab31fe07cc714ef64847eb1a8236",
+      "total_terms": 100000
+    }
+  ],
+  "generation": {
+    "tool": "math-kat",
+    "version": "1.0.0",
+    "generated_at_utc": "2026-06-22T04:33:24.484665+00:00"
+  }
+}

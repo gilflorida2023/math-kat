@@ -1,0 +1,32 @@
+{
+  "manifest_version": "1.0",
+  "oeis_id": "A000108",
+  "sequence_name": "Catalan numbers",
+  "formatting_spec": "ascii_integer_lf",
+  "offset": 0,
+  "verification_tiers": [
+    {
+      "tier": "ci_smoke",
+      "bound": {
+        "type": "count",
+        "value": 1000
+      },
+      "sha256": "88ba40035c228fabb155c59111703c1b8b942bb0c04e21169f3b120c34825440",
+      "total_terms": 1000
+    },
+    {
+      "tier": "dev",
+      "bound": {
+        "type": "count",
+        "value": 10000
+      },
+      "sha256": "5bd657c983f9900a21abed11fb78da24a1477f6c66e35094a1e94b4dcc652102",
+      "total_terms": 10000
+    }
+  ],
+  "generation": {
+    "tool": "math-kat",
+    "version": "1.0.0",
+    "generated_at_utc": "2026-06-22T04:34:11.419067+00:00"
+  }
+}

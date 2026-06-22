@@ -1,0 +1,32 @@
+{
+  "manifest_version": "1.0",
+  "oeis_id": "A000142",
+  "sequence_name": "Factorial numbers",
+  "formatting_spec": "ascii_integer_lf",
+  "offset": 0,
+  "verification_tiers": [
+    {
+      "tier": "ci_smoke",
+      "bound": {
+        "type": "count",
+        "value": 1000
+      },
+      "sha256": "0bcf16ad06a60edb46c51f2255c23675aca99338d24df13067c40413d5c16c14",
+      "total_terms": 1000
+    },
+    {
+      "tier": "dev",
+      "bound": {
+        "type": "count",
+        "value": 5000
+      },
+      "sha256": "43b3a84af24b47989625b670bb2b0e550721f78237a1ee93f3d256bf9f2766fb",
+      "total_terms": 5000
+    }
+  ],
+  "generation": {
+    "tool": "math-kat",
+    "version": "1.0.0",
+    "generated_at_utc": "2026-06-22T04:43:27.910780+00:00"
+  }
+}

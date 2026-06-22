@@ -1,0 +1,35 @@
+[project]
+name = "math-kat"
+version = "1.0.0"
+description = "Streaming cryptographic verification for mathematical sequences"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "Math-KAT Contributors", email = "maintainers@math-kat.org"}]
+keywords = ["oeis", "sequences", "verification", "hash", "kat"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: System :: Benchmarking",
+]
+
+dependencies = [
+    "requests>=2.28",
+]
+
+[project.scripts]
+math-kat = "math_kat.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/gilflorida2023/math-kat"
+BugTracker = "https://github.com/gilflorida2023/math-kat/issues"
+Documentation = "https://github.com/gilflorida2023/math-kat/blob/main/README.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

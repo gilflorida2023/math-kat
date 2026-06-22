@@ -1,0 +1,54 @@
+name: math-kat verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-ci-smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Run tests
+        run: python -m pytest tests/ -v
+
+      - name: Verify all CI smoke tiers
+        run: |
+          for manifest in manifests/A*.json; do
+            if [ "$(basename $manifest)" = "index.json" ]; then continue; fi
+            echo "Verifying $(basename $manifest .json)..."
+            python -m math_kat.cli verify "$(basename $manifest .json)" \
+              --manifest manifests --tier ci_smoke
+          done
+
+      - name: Check manifest integrity
+        run: python -m math_kat.cli check --manifest manifests
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Lint
+        run: |
+          pip install ruff
+          ruff check src/ tests/
