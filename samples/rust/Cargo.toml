@@ -1,0 +1,5 @@
+[package]
+name = "math-kat-sample"
+version = "0.1.0"
+edition = "2021"
+description = "Math-KAT sample: Rust prime sieve streaming verification"

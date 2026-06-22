@@ -31,6 +31,17 @@
       },
       "sha256": "19778d8659445c92f6f2b1f5deed0932fbd2ab31fe07cc714ef64847eb1a8236",
       "total_terms": 100000
+    },
+    {
+      "tier": "hpc_1e12",
+      "bound": {
+        "type": "upper_limit",
+        "value": 1000000000000
+      },
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "total_terms": 0,
+      "generated": false,
+      "notes": "Needs fastsieve on HPC machine (~100 GB RAM, ~14 hrs). Run scripts/generate_hpc_manifest.sh"
     }
   ],
   "generation": {

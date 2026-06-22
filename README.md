@@ -169,6 +169,65 @@ math-kat check [--manifest DIR] [SEQUENCE]
 
 ---
 
+## Showcase Your Verification
+
+Projects using Math-KAT streaming verification can display this badge:
+
+[![Math-KAT Verified](https://img.shields.io/badge/Math--KAT-Verified-brightgreen?style=flat-square&logo=github)](https://github.com/gilflorida2023/math-kat)
+
+```markdown
+[![Math-KAT Verified](https://img.shields.io/badge/Math--KAT-Verified-brightgreen?style=flat-square&logo=github)](https://github.com/gilflorida2023/math-kat)
+```
+
+---
+
+## Multi-Language Samples
+
+Implement Math-KAT streaming verification in any language:
+
+| Language | File | Use Case |
+|----------|------|----------|
+| **C++** | `samples/cpp/stream_primes.cpp` | Raw performance (sieve, SIMD, cache-line tuning) |
+| **Python** | `samples/python/verify_stream.py` | Quick scripting, reference testing |
+| **Rust** | `samples/rust/src/main.rs` | Memory-safe, zero-cost abstractions |
+| **JavaScript** | `samples/javascript/stream_digits.js` | Node.js / web-based visualizations |
+
+All samples follow the same pattern — generate terms, pipe to SHA-256,
+compare against the manifest. No files, no temp data, no cleanup.
+
+---
+
+## How to Add New Sequences
+
+We accept pull requests for new sequence manifests!
+
+1. **Format** — Must match the `manifest.json` schema exactly (see SPEC.md)
+2. **Streaming** — Pure ASCII text, LF (`\n`) delimiters only
+3. **Validation** — Verify hash calculation twice before submitting
+4. **Naming** — Use standard OIDs file name: `A######.json`
+5. **Tier** — At minimum `ci_smoke`; `dev`, `extended`, and `hpc` encouraged
+
+```bash
+# After implementing your generator:
+pip install -e .
+math-kat generate-manifest A###### -t ci_smoke count 1000
+math-kat verify A###### --tier ci_smoke
+git add manifests/A######.json
+```
+
+---
+
+## Support the Registry ☕
+
+Maintaining massive mathematical reference datasets and updating canonical
+manifests takes compute and active maintenance. If this framework saved your
+hardware or accelerated your research, consider supporting:
+
+- **GitHub Sponsors**: [sponsor @gilflorida2023](https://github.com/sponsors/gilflorida2023)
+- **Bitcoin (BTC)**: `bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh`
+
+---
+
 ## Format
 
 Each term is formatted as ASCII decimal with a trailing LF:
