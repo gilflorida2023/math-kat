@@ -24,6 +24,17 @@
   {
     "oeis_id": "A000040",
     "sequence_name": "Prime numbers",
+    "tier": "min",
+    "bound": {
+      "type": "count",
+      "value": 100
+    },
+    "sha256": "5991e67de21b5e0aac4191be06e69b5e32e8431858a108c4029906aaa96a1371",
+    "total_terms": 100
+  },
+  {
+    "oeis_id": "A000040",
+    "sequence_name": "Prime numbers",
     "tier": "ci_smoke",
     "bound": {
       "type": "count",

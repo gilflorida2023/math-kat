@@ -1,0 +1,27 @@
+digraph tier_pipeline {
+    rankdir=LR;
+    splines=ortho;
+    bgcolor="#F8F9FA";
+    fontname="IBM Plex Sans, Helvetica, Arial, sans-serif";
+    dpi=200;
+    pad=0.5;
+    nodesep=0.5;
+    ranksep=0.6;
+
+    node [style="filled,rounded", penwidth=0, fontsize=24, fontcolor="white", height=0.7, fontname="IBM Plex Sans, Helvetica, Arial, sans-serif"];
+
+    min [label="min\n100 terms\n<1 ms", fillcolor="#4CAF50", width=1.8];
+    ci [label="ci_smoke\n1,000 terms\n~1 ms", fillcolor="#66BB6A", width=1.8];
+    dev [label="dev\n100,000 terms\n~80 ms", fillcolor="#2E86AB", width=1.8];
+    ext [label="extended\n1,000,000 terms\n~5 min", fillcolor="#A23B72", width=1.8];
+    hpc [label="hpc\n10¹² terms\n~14 hrs", fillcolor="#E57373", width=1.8];
+
+    edge [penwidth=3, color="#555"];
+    min -> ci -> dev -> ext -> hpc;
+
+    // Label the pipeline
+    label = "Verification Tiers — Increasing Scale & Runtime";
+    fontsize = 22;
+    fontcolor = "#333";
+    labeljust = "l";
+}

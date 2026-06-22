@@ -1,0 +1,59 @@
+digraph architecture {
+    rankdir=TB;
+    splines=ortho;
+    bgcolor="#F8F9FA";
+    fontname="IBM Plex Sans, Helvetica, Arial, sans-serif";
+    dpi=200;
+    pad=0.5;
+    nodesep=0.6;
+    ranksep=0.8;
+
+    node [style="filled,rounded", penwidth=0, fontsize=26, fontcolor="white", fontname="IBM Plex Sans, Helvetica, Arial, sans-serif"];
+
+    subgraph cluster_generators {
+        label="Generators";
+        fontcolor="#2E86AB";
+        fontsize=22;
+        style="rounded,dashed";
+        color="#2E86AB";
+        penwidth=2;
+        bgcolor="#E8F4F8";
+
+        primes [label="A000040\nPrime sieve", fillcolor="#2E86AB"];
+        fib [label="A000045\nFast doubling", fillcolor="#2E86AB"];
+        catalan [label="A000108\nBinomial", fillcolor="#2E86AB"];
+        factorial [label="A000142\nIterative", fillcolor="#2E86AB"];
+        totient [label="A000010\nLinear sieve", fillcolor="#2E86AB"];
+    }
+
+    verifier [label="StreamingVerifier\nSHA-256 (64 KB buffer)", fillcolor="#A23B72", shape=box, width=2.5, height=0.8];
+    result [label="VerificationResult\n✓ PASS / ✗ FAIL", fillcolor="#F18F01", shape=box, width=2.5, height=0.8];
+
+    subgraph cluster_storage {
+        label="Storage (Manifests/)";
+        fontcolor="#2E86AB";
+        fontsize=22;
+        style="rounded,dashed";
+        color="#2E86AB";
+        penwidth=2;
+        bgcolor="#E8F4F8";
+
+        manifest [label="A000040.json\n{ci_smoke: sha256\n dev: sha256}", fillcolor="#2E86AB", shape=folder];
+        index [label="index.json\n{oeis_id, tier, sha256}", fillcolor="#2E86AB", shape=folder];
+    }
+
+    edge [penwidth=2.5, fontsize=20, fontcolor="#555", fontname="IBM Plex Sans, Helvetica, Arial, sans-serif"];
+
+    // Data flow
+    primes -> verifier [label="  stdout pipe  "];
+    fib -> verifier;
+    catalan -> verifier;
+    factorial -> verifier;
+    totient -> verifier;
+
+    verifier -> result [label="  digest vs expected  "];
+
+    // Manifest lookup
+    index -> verifier [label="  lookup sha256  ", style="dashed", dir=back, color="#F18F01"];
+    manifest -> index [style="dashed", color="#F18F01"];
+}

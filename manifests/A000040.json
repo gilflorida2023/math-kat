@@ -6,6 +6,15 @@
   "offset": 1,
   "verification_tiers": [
     {
+      "tier": "min",
+      "bound": {
+        "type": "count",
+        "value": 100
+      },
+      "sha256": "5991e67de21b5e0aac4191be06e69b5e32e8431858a108c4029906aaa96a1371",
+      "total_terms": 100
+    },
+    {
       "tier": "ci_smoke",
       "bound": {
         "type": "count",
@@ -27,6 +36,6 @@
   "generation": {
     "tool": "math-kat",
     "version": "1.0.0",
-    "generated_at_utc": "2026-06-22T04:33:24.484665+00:00"
+    "generated_at_utc": "2026-06-22T06:56:23.219663+00:00"
   }
 }

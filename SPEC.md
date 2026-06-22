@@ -1,5 +1,18 @@
 # Math-KAT Specification v1.0
 
+## Design Principles
+
+1. **Zero Disk I/O** — Verification runs at RAM speed, not storage speed.
+   No files are written; no SSD endurance is consumed.
+2. **Deterministic** — Same generator + same bound = identical hash, always.
+   No randomness, no platform dependence.
+3. **Tiered** — Right-size verification to your time budget. `min` (<1 ms)
+   to `hpc` (hours), all from the same streaming pipeline.
+4. **Checkpointable** — Emit intermediate hashes at configurable term
+   boundaries to bisect failures in large runs.
+5. **Composable** — Any generator pipes into the verifier, whether it is
+   Python, a C subprocess, or stdin from any language.
+
 ## 1. Overview
 
 Math-KAT (Mathematical Known Answer Test) is a format and toolkit for

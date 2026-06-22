@@ -1,0 +1,27 @@
+digraph sandbox_loop {
+    rankdir=LR;
+    splines=ortho;
+    bgcolor="#F8F9FA";
+    fontname="IBM Plex Sans, Helvetica, Arial, sans-serif";
+    dpi=200;
+    pad=0.5;
+    nodesep=0.8;
+    ranksep=1.2;
+
+    node [style="filled,rounded", penwidth=0, fontsize=28, fontcolor="white", fontname="IBM Plex Sans, Helvetica, Arial, sans-serif"];
+
+    hack [label="Hack", fillcolor="#2E86AB", shape=box, width=2.0, height=0.8];
+    stream [label="Stream\nSHA-256", fillcolor="#A23B72", shape=box, width=2.0, height=0.8];
+    judge [label="Judge", fillcolor="#F18F01", shape=diamond, width=1.8, height=1.0, fontcolor="white"];
+    keep [label="KEEP\nBenchmark + Commit", fillcolor="#4CAF50", shape=box, width=2.0, height=0.8];
+    rip [label="RIP OUT\nUndo + Retry", fillcolor="#E57373", shape=box, width=2.0, height=0.8];
+
+    edge [penwidth=3, fontsize=22, fontcolor="#555", fontname="IBM Plex Sans, Helvetica, Arial, sans-serif"];
+    hack -> stream [label="  pipe  "];
+    stream -> judge [label="  digest  "];
+    judge -> keep [label="  ✓ Match  ", color="#4CAF50"];
+    judge -> rip [label="  ✗ Mismatch  ", color="#E57373"];
+
+    // Feedback arrow
+    rip -> hack [style="dashed", color="#E57373", label="  fix  ", constraint=false];
+}

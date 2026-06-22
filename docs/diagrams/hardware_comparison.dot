@@ -1,0 +1,72 @@
+digraph hardware_comparison {
+    rankdir=TB;
+    splines=ortho;
+    bgcolor="#F8F9FA";
+    fontname="IBM Plex Sans, Helvetica, Arial, sans-serif";
+    dpi=200;
+    pad=0.5;
+    nodesep=0.4;
+    ranksep=0.3;
+
+    node [style="filled", penwidth=0, fontsize=18, fontcolor="white", shape=box, height=0.4, fontname="IBM Plex Sans, Helvetica, Arial, sans-serif"];
+
+    // Title
+    title [label="Hardware Resources per Verification (A000040, 100M primes)", shape=plain, fontsize=22, fontcolor="#333", style=solid, fillcolor=white];
+
+    subgraph cluster_ssd {
+        label="SSD Writes";
+        fontsize=20;
+        fontcolor="#333";
+        style="rounded";
+        bordercolor="#ccc";
+        bgcolor="white";
+        penwidth=2;
+
+        ssd_trad [label="5 GB written", fillcolor="#E57373", width=6, height=0.6];
+        ssd_kat [label="0 bytes", fillcolor="#4CAF50", width=0.5, height=0.6];
+    }
+
+    subgraph cluster_ram {
+        label="Peak RAM";
+        fontsize=20;
+        fontcolor="#333";
+        style="rounded";
+        bordercolor="#ccc";
+        bgcolor="white";
+        penwidth=2;
+
+        ram_trad [label="5 GB (file buffer)", fillcolor="#E57373", width=6, height=0.6];
+        ram_kat [label="64 KB", fillcolor="#4CAF50", width=0.5, height=0.6];
+    }
+
+    subgraph cluster_time {
+        label="Iteration Time";
+        fontsize=20;
+        fontcolor="#333";
+        style="rounded";
+        bordercolor="#ccc";
+        bgcolor="white";
+        penwidth=2;
+
+        time_trad [label="30+ seconds", fillcolor="#E57373", width=6, height=0.6];
+        time_kat [label="~1 second", fillcolor="#66BB6A", width=0.5, height=0.6];
+    }
+
+    subgraph cluster_cost {
+        label="CI Cost (per 1,000 runs)";
+        fontsize=20;
+        fontcolor="#333";
+        style="rounded";
+        bordercolor="#ccc";
+        bgcolor="white";
+        penwidth=2;
+
+        cost_trad [label="$50+ (storage + compute)", fillcolor="#E57373", width=6, height=0.6];
+        cost_kat [label="~$0.01", fillcolor="#4CAF50", width=0.5, height=0.6];
+    }
+
+    // Legend
+    legend [label="", shape=plain, fontsize=18, fontcolor="white"];
+    ltrad [label="Traditional", shape=box, style="filled", fillcolor="#E57373", width=2, fontsize=18];
+    lkat [label="Math-KAT", shape=box, style="filled", fillcolor="#4CAF50", width=2, fontsize=18];
+}
