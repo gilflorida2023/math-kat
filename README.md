@@ -191,6 +191,10 @@ Implement Math-KAT streaming verification in any language:
 | **Python** | `samples/python/verify_stream.py` | Quick scripting, reference testing |
 | **Rust** | `samples/rust/src/main.rs` | Memory-safe, zero-cost abstractions |
 | **JavaScript** | `samples/javascript/stream_digits.js` | Node.js / web-based visualizations |
+| **Go** | `samples/go/verify_stream.go` | Concurrent pipelines, fast compilation |
+| **C** | `samples/c/verify_stream.c` | Bare metal, embedded, FFI (OpenSSL SHA-256) |
+| **Java** | `samples/java/VerifyStream.java` | JVM ecosystem, enterprise |
+| **Bash** | `samples/bash/verify_stream.sh` | Quick one-liners, pipes (`openssl sha256`) |
 
 All samples follow the same pattern — generate terms, pipe to SHA-256,
 compare against the manifest. No files, no temp data, no cleanup.

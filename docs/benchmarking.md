@@ -85,6 +85,39 @@ A typical consumer SSD (Samsung 990 Pro) has a write endurance of ~600 TBW
 | 10⁹   | 30 min + 5 GB     | ~0.5 min        | ~60×    |
 | 10¹²  | ~14 hrs + 14 TB   | Not possible    | ∞       |
 
+## Checkpoint Hashes: Bisecting Failures
+
+The manifest stores intermediate SHA-256 hashes at configurable term
+boundaries. These enable **binary-search debugging** of large runs:
+
+```python
+from math_kat.verifier import StreamingVerifier
+
+# Generate with checkpoints every 10,000 terms
+v = StreamingVerifier(expected_hash="...", checkpoint_interval=10000)
+result = v.feed_stream(generator.generate(bound))
+
+# Checkpoints {10000: "hash1", 20000: "hash2", ...}
+# Bisect checkpoints to find exact failing term
+```
+
+For A000040 (primes), the manifest includes checkpoints at:
+
+| Tier | Terms | Checkpoint Interval | Checkpoints |
+|------|-------|-------------------|-------------|
+| min | 100 | every 10 | 10 |
+| ci_smoke | 1,000 | every 100 | 10 |
+| dev | 100,000 | every 10,000 | 10 |
+
+**Debug workflow:**
+1. New algorithm fails at 100,000 term final hash
+2. Compare checkpoint at 50,000 — if it matches, bug is in terms 50,001–100,000
+3. Use finer-grained checkpoints to narrow to the exact failing term
+4. Fix the algorithm, re-run, instant PASS
+
+> Total checkpoint overhead: ~700 bytes of JSON per 10 checkpoints.
+> No disk I/O, no temp files, no cleanup.
+
 ## Reproducing These Results
 
 ```bash
