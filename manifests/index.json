@@ -55,17 +55,6 @@
     "total_terms": 100000
   },
   {
-    "oeis_id": "A000040",
-    "sequence_name": "Prime numbers",
-    "tier": "hpc_1e12",
-    "bound": {
-      "type": "upper_limit",
-      "value": 1000000000000
-    },
-    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-    "total_terms": 0
-  },
-  {
     "oeis_id": "A000045",
     "sequence_name": "Fibonacci numbers",
     "tier": "ci_smoke",
